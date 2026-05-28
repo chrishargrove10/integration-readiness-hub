@@ -1,0 +1,41 @@
+[
+  {
+    "scenario_id": "scenario_001",
+    "customer_name": "Northstar Software",
+    "industry": "B2B SaaS",
+    "source_system": "Salesforce",
+    "target_product": "Acme CustomerOps",
+    "integration_goal": "Sync account and renewal data into Acme CustomerOps so the customer success team can monitor onboarding risk and upcoming renewals.",
+    "business_owner": "VP of Customer Success",
+    "technical_owner": "Salesforce Admin",
+    "auth_method": "OAuth 2.0",
+    "refresh_frequency": "Daily",
+    "implementation_timeline": "4 weeks"
+  },
+  {
+    "scenario_id": "scenario_002",
+    "customer_name": "BrightPath Health",
+    "industry": "Healthcare SaaS",
+    "source_system": "HubSpot",
+    "target_product": "Acme CustomerOps",
+    "integration_goal": "Sync customer account and contact data to improve onboarding visibility for implementation managers.",
+    "business_owner": "Director of Operations",
+    "technical_owner": "RevOps Manager",
+    "auth_method": "API Key",
+    "refresh_frequency": "Weekly",
+    "implementation_timeline": "6 weeks"
+  },
+  {
+    "scenario_id": "scenario_003",
+    "customer_name": "CivicBridge Services",
+    "industry": "Public Sector Technology",
+    "source_system": "Zendesk",
+    "target_product": "Acme CustomerOps",
+    "integration_goal": "Sync support ticket activity into Acme CustomerOps so account teams can identify high-risk customers before renewal.",
+    "business_owner": "Head of Support",
+    "technical_owner": "Support Operations Lead",
+    "auth_method": "Not Confirmed",
+    "refresh_frequency": "Daily",
+    "implementation_timeline": "3 weeks"
+  }
+]

@@ -1,0 +1,86 @@
+{
+  "Salesforce": [
+    {
+      "field_name": "account_id",
+      "label": "Account ID",
+      "data_type": "string",
+      "sample_value": "SF-10482"
+    },
+    {
+      "field_name": "account_name",
+      "label": "Account Name",
+      "data_type": "string",
+      "sample_value": "Northstar Software"
+    },
+    {
+      "field_name": "plan_type",
+      "label": "Plan Type",
+      "data_type": "string",
+      "sample_value": "Enterprise"
+    },
+    {
+      "field_name": "renewal_date",
+      "label": "Renewal Date",
+      "data_type": "date",
+      "sample_value": "2026-09-30"
+    },
+    {
+      "field_name": "account_owner_email",
+      "label": "Account Owner Email",
+      "data_type": "email",
+      "sample_value": "owner@northstar.example"
+    }
+  ],
+  "HubSpot": [
+    {
+      "field_name": "company_id",
+      "label": "Company ID",
+      "data_type": "string",
+      "sample_value": "HS-77821"
+    },
+    {
+      "field_name": "company_name",
+      "label": "Company Name",
+      "data_type": "string",
+      "sample_value": "BrightPath Health"
+    },
+    {
+      "field_name": "lifecycle_stage",
+      "label": "Lifecycle Stage",
+      "data_type": "string",
+      "sample_value": "Customer"
+    },
+    {
+      "field_name": "primary_contact_email",
+      "label": "Primary Contact Email",
+      "data_type": "email",
+      "sample_value": "admin@brightpath.example"
+    }
+  ],
+  "Zendesk": [
+    {
+      "field_name": "organization_id",
+      "label": "Organization ID",
+      "data_type": "string",
+      "sample_value": "ZD-55210"
+    },
+    {
+      "field_name": "organization_name",
+      "label": "Organization Name",
+      "data_type": "string",
+      "sample_value": "CivicBridge Services"
+    },
+    {
+      "field_name": "open_ticket_count",
+      "label": "Open Ticket Count",
+      "data_type": "integer",
+      "sample_value": 18
+    },
+    {
+      "field_name": "last_ticket_date",
+      "label": "Last Ticket Date",
+      "data_type": "date",
+      "sample_value": "2026-05-18"
+    }
+  ]
+}

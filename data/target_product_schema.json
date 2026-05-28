@@ -1,0 +1,47 @@
+{
+  "target_product": "Acme CustomerOps",
+  "required_fields": [
+    {
+      "target_field": "external_customer_id",
+      "label": "External Customer ID",
+      "expected_type": "string",
+      "required": true,
+      "description": "A stable customer identifier from the source system."
+    },
+    {
+      "target_field": "customer_name",
+      "label": "Customer Name",
+      "expected_type": "string",
+      "required": true,
+      "description": "The customer or account name displayed in the target product."
+    },
+    {
+      "target_field": "subscription_tier",
+      "label": "Subscription Tier",
+      "expected_type": "string",
+      "required": false,
+      "description": "The customer's product or plan tier."
+    },
+    {
+      "target_field": "renewal_date",
+      "label": "Renewal Date",
+      "expected_type": "date",
+      "required": false,
+      "description": "The customer's next renewal date."
+    },
+    {
+      "target_field": "primary_owner_email",
+      "label": "Primary Owner Email",
+      "expected_type": "email",
+      "required": true,
+      "description": "The internal owner responsible for the customer relationship."
+    },
+    {
+      "target_field": "support_risk_signal",
+      "label": "Support Risk Signal",
+      "expected_type": "integer",
+      "required": false,
+      "description": "A support-related risk indicator such as open ticket count."
+    }
+  ]
+}
