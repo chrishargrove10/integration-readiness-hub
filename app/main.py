@@ -132,6 +132,45 @@ def build_payload_preview(mapping_results):
     return payload
 
 
+def build_readiness_metrics(mapping_results, risk_flags):
+    """Summarize field coverage and readiness risk metrics."""
+    total_fields = len(mapping_results)
+    mapped_fields = len([item for item in mapping_results if item["status"] == "Mapped"])
+    missing_required = len(
+        [item for item in mapping_results if item["status"] == "Missing Required"]
+    )
+    optional_missing = len(
+        [item for item in mapping_results if item["status"] == "Optional Missing"]
+    )
+
+    required_fields = [item for item in mapping_results if item["required"]]
+    mapped_required_fields = [
+        item for item in required_fields if item["status"] == "Mapped"
+    ]
+
+    if total_fields > 0:
+        field_coverage = round((mapped_fields / total_fields) * 100)
+    else:
+        field_coverage = 0
+
+    if required_fields:
+        required_coverage = round(
+            (len(mapped_required_fields) / len(required_fields)) * 100
+        )
+    else:
+        required_coverage = 0
+
+    return {
+        "total_fields": total_fields,
+        "mapped_fields": mapped_fields,
+        "missing_required": missing_required,
+        "optional_missing": optional_missing,
+        "field_coverage": field_coverage,
+        "required_coverage": required_coverage,
+        "risk_count": len(risk_flags),
+    }
+
+
 def build_readiness_report(
     selected_scenario,
     readiness_score,
@@ -244,6 +283,7 @@ readiness_score, readiness_status, risk_flags = calculate_readiness_score(
 )
 
 payload_preview = build_payload_preview(mapping_results)
+readiness_metrics = build_readiness_metrics(mapping_results, risk_flags)
 
 readiness_report = build_readiness_report(
     selected_scenario,
@@ -286,6 +326,51 @@ elif readiness_status == "Needs Review":
     st.warning("This integration has some gaps that should be reviewed before kickoff.")
 else:
     st.error("This integration has blockers that should be resolved before kickoff.")
+
+with st.expander("How this score is calculated"):
+    st.write(
+        "The readiness score starts at 100 and subtracts points for missing fields, "
+        "unconfirmed authentication, and missing ownership details."
+    )
+
+    st.markdown(
+        """
+        - Missing required field: **-25 points each**
+        - Missing optional field: **-5 points each**
+        - Authentication not confirmed: **-20 points**
+        - Missing business owner: **-10 points**
+        - Missing technical owner: **-10 points**
+        """
+    )
+
+    st.write(
+        "Status thresholds: **Ready** is 85 or higher, **Needs Review** is 65 to 84, "
+        "and **Blocked** is below 65."
+    )
+
+st.subheader("Product Metrics")
+
+product_col1, product_col2, product_col3, product_col4 = st.columns(4)
+
+product_col1.metric(
+    "Field Coverage",
+    f"{readiness_metrics['field_coverage']}%",
+)
+
+product_col2.metric(
+    "Required Coverage",
+    f"{readiness_metrics['required_coverage']}%",
+)
+
+product_col3.metric(
+    "Mapped Fields",
+    f"{readiness_metrics['mapped_fields']}/{readiness_metrics['total_fields']}",
+)
+
+product_col4.metric(
+    "Missing Required",
+    readiness_metrics["missing_required"],
+)
 
 st.subheader("Field Mapping Results")
 
