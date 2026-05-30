@@ -1,4 +1,5 @@
 import json
+from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
@@ -131,6 +132,74 @@ def build_payload_preview(mapping_results):
     return payload
 
 
+def build_readiness_report(
+    selected_scenario,
+    readiness_score,
+    readiness_status,
+    risk_flags,
+    payload_preview,
+):
+    """Build a customer-facing readiness report as Markdown text."""
+    generated_at = datetime.now().strftime("%Y-%m-%d %H:%M")
+
+    if risk_flags:
+        risk_section = "\n".join([f"- {risk}" for risk in risk_flags])
+    else:
+        risk_section = "- No major risks detected."
+
+    payload_section = json.dumps(payload_preview, indent=2)
+
+    report_parts = [
+        "# Integration Readiness Report",
+        "",
+        f"Generated: {generated_at}",
+        "",
+        "## Customer Summary",
+        "",
+        f"Customer: {selected_scenario['customer_name']}",
+        f"Industry: {selected_scenario['industry']}",
+        f"Source System: {selected_scenario['source_system']}",
+        f"Target Product: {selected_scenario['target_product']}",
+        "",
+        "## Integration Goal",
+        "",
+        selected_scenario["integration_goal"],
+        "",
+        "## Ownership and Setup",
+        "",
+        f"Business Owner: {selected_scenario['business_owner']}",
+        f"Technical Owner: {selected_scenario['technical_owner']}",
+        f"Authentication Method: {selected_scenario['auth_method']}",
+        f"Refresh Frequency: {selected_scenario['refresh_frequency']}",
+        f"Implementation Timeline: {selected_scenario['implementation_timeline']}",
+        "",
+        "## Readiness Summary",
+        "",
+        f"Readiness Score: {readiness_score}/100",
+        f"Status: {readiness_status}",
+        "",
+        "## Risk Flags",
+        "",
+        risk_section,
+        "",
+        "## REST-Style Payload Preview",
+        "",
+        "```json",
+        payload_section,
+        "```",
+        "",
+        "## Recommended Next Steps",
+        "",
+        "1. Review all missing required fields before implementation kickoff.",
+        "2. Confirm authentication method and required system permissions.",
+        "3. Validate field mappings with the business and technical owners.",
+        "4. Confirm the expected refresh frequency and implementation timeline.",
+        "5. Use this report as an internal handoff artifact before kickoff.",
+    ]
+
+    return "\n".join(report_parts)
+
+
 st.set_page_config(
     page_title="Integration Readiness Hub",
     page_icon="🔌",
@@ -175,6 +244,14 @@ readiness_score, readiness_status, risk_flags = calculate_readiness_score(
 )
 
 payload_preview = build_payload_preview(mapping_results)
+
+readiness_report = build_readiness_report(
+    selected_scenario,
+    readiness_score,
+    readiness_status,
+    risk_flags,
+    payload_preview,
+)
 
 st.subheader("Customer Scenario")
 
@@ -226,6 +303,23 @@ else:
 st.subheader("REST-Style Payload Preview")
 
 st.json(payload_preview)
+
+st.subheader("Customer-Facing Readiness Report")
+
+st.text_area(
+    "Generated report",
+    readiness_report,
+    height=400,
+)
+
+safe_customer_name = selected_scenario["customer_name"].lower().replace(" ", "_")
+
+st.download_button(
+    label="Download Readiness Report",
+    data=readiness_report,
+    file_name=f"{safe_customer_name}_integration_readiness_report.md",
+    mime="text/markdown",
+)
 
 with st.expander("Available Source Fields"):
     source_df = pd.DataFrame(available_fields)
